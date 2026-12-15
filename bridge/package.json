@@ -1,0 +1,11 @@
+{
+  "name": "bookmark-sync-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local WebSocket bridge for the bookmark-sync extensions. Node builtins only.",
+  "type": "module",
+  "main": "bridge.js",
+  "engines": {
+    "node": ">=18"
+  }
+}

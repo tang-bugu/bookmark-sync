@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmark Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Bookmark Sync</h1>
+    <span class="dot" id="dot" data-state="connecting"></span>
+  </header>
+
+  <div class="state-line">
+    <span id="stateText">连接中…</span>
+  </div>
+
+  <table class="meta">
+    <tr><th>本机桥</th><td id="bridgeUrl">—</td></tr>
+    <tr><th>书签数</th><td id="nodeCount">—</td></tr>
+    <tr><th>同步版本</th><td id="rev">—</td></tr>
+    <tr><th>待发送</th><td id="queued">—</td></tr>
+  </table>
+
+  <div class="peers">
+    <h2>已连接浏览器</h2>
+    <div id="peerList"><div class="empty">暂无其他浏览器</div></div>
+  </div>
+
+  <div class="actions">
+    <button id="syncNow" class="primary">立即同步</button>
+    <button id="openOptions">设置</button>
+  </div>
+
+  <div class="note" id="note">
+    同步只在本机进行，数据不会离开这台电脑。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

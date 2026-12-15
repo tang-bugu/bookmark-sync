@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmark Sync — 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Bookmark Sync</h1>
+    <p class="lede">在本机同步 Chrome、Edge 和 Firefox 的书签。没有账号，没有云端，数据不离开这台电脑。</p>
+
+    <section>
+      <h2>本机桥地址</h2>
+      <p class="hint">三个浏览器都要连到同一个本机桥。默认端口 <code>8787</code>。</p>
+      <div class="row">
+        <input id="bridgeUrl" type="text" spellcheck="false" placeholder="ws://127.0.0.1:8787">
+        <button id="save" class="primary">保存并重连</button>
+      </div>
+      <div class="status" id="saveStatus"></div>
+    </section>
+
+    <section>
+      <h2>这个浏览器的身份</h2>
+      <table class="kv">
+        <tr><th>名称</th><td id="clientName">—</td></tr>
+        <tr><th>浏览器</th><td id="browserName">—</td></tr>
+        <tr><th>客户端 ID</th><td id="clientId"><code>—</code></td></tr>
+      </table>
+      <p class="hint">客户端 ID 首次生成后固定不变，用于跨浏览器识别来源。</p>
+    </section>
+
+    <section>
+      <h2>启动本机桥</h2>
+      <p class="hint">插件本身不含网络服务，需要在本机跑一个桥进程。在项目目录执行：</p>
+      <pre><code>cd bookmark-sync
+npm start</code></pre>
+      <p class="hint">桥只监听 <code>127.0.0.1</code>，局域网内其他机器无法访问。关闭终端窗口即停止同步，已同步的书签不受影响。</p>
+    </section>
+
+    <section>
+      <h2>同步行为</h2>
+      <ul class="rules">
+        <li>改动会在约 1 秒内推送到其他浏览器。</li>
+        <li>两个浏览器同时改同一条书签时，以最后修改时间为准；时间相同则按客户端 ID 决胜，结果确定。</li>
+        <li>删除会生成 30 天的墓碑记录，防止已删书签被其他浏览器重新推回来。</li>
+        <li>根目录按逻辑角色映射：书签栏 ↔ 书签栏，其他书签 ↔ 其他书签，Firefox 的书签菜单会落到“其他书签”。</li>
+      </ul>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

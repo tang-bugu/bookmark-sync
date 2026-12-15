@@ -1,0 +1,19 @@
+{
+  "name": "bookmark-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only cross-browser bookmark sync for Chrome, Edge and Firefox. No server, no account, no cloud.",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "bookmark-sync": "./bridge/cli.js"
+  },
+  "scripts": {
+    "start": "node bridge/cli.js start",
+    "status": "node bridge/cli.js status",
+    "test": "node --test \"test/*.test.mjs\"",
+    "pack": "node scripts/build.js"
+  }
+}
+

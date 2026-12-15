@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Sync (Local)",
+  "version": "1.0.0",
+  "description": "Sync bookmarks between Chrome, Edge and Firefox entirely on this machine. No account, no cloud.",
+  "minimum_chrome_version": "102",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [],
+  "action": {
+    "default_title": "Bookmark Sync",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' ws://127.0.0.1:* ws://localhost:*"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwE0CAIvbqoLTzW4OnCbkKcLAloYMO8QtGRPqLvdl38mBazHmNN55IbSfP+6plKifXLRRg7CqqSNuXR1lrs5PcH99TQeHTr1lMUUsnPST3U+bdSjuy42F6y6jJBGFfi6TavEIKsRn6UNqCcj/7iBm1nxiqYeIyHMJRParMLSl83m3ctIOusy5Itb1sYnv+4WiD5nAWZmxGcUiIsNReaYqDyu7SZ/jlAbHy7gWaDjSuNtmK9fBXA8/0pc/WgeaMiHa+YEXWO/OljFlCcVUexVFJ1SK0H5XRBikywso8C7boouDXus3zc75tT3E4d+0+WYalZP6uv3uTmJYht3AlR9NmQIDAQAB"
+}
